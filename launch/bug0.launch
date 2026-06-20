@@ -1,0 +1,28 @@
+<launch>
+    <let name = "urdf_path"
+        value = "$(find-pkg-share bug0)/urdf/bug0.urdf.xacro"/>
+    
+    <let name = "rviz_config_path"
+        value = "$(find-pkg-share bug0)/rviz/bug0_config.rviz"/>
+    
+    <include file = "$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py">
+        <arg name = "world" value = "$(find-pkg-share bug0)/world/bug0_world.world"/>
+    </include>
+
+    <node pkg = "robot_state_publisher" exec = "robot_state_publisher">
+        <param name = "robot_description" value = "$(command 'xacro $(var urdf_path)')"/>
+    </node>
+
+    <node pkg = "rviz2" exec = "rviz2" output = "screen" 
+    args = "-d $(var rviz_config_path)"/>
+
+    <node pkg = "gazebo_ros" exec = "spawn_entity.py" 
+        args = "-topic robot_description -entity bug0 -x 0.0 -y 0.0 -z 0.0"/>
+
+    <node pkg="bug0" exec="goal_tf_broadcaster" name="goal_tf_broadcaster">
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+    <node pkg="bug0" exec="Bug0" name="Bug0"/>
+
+</launch>

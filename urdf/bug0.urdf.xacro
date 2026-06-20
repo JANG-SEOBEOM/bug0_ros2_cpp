@@ -1,0 +1,8 @@
+<?xml version = "1.0"?>
+<robot name="bug0" xmlns:xacro = "http://www.ros.org/wiki/xacro">
+    
+    <xacro:include filename = "bug0_properties.urdf.xacro"/>
+    <xacro:include filename = "bug0_link_joint.urdf.xacro"/>
+    <xacro:include filename = "bug0_gazebo.urdf.xacro"/>
+
+</robot>
